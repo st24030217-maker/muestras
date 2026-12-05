@@ -1205,6 +1205,7 @@ hojaMapa.addEventListener("close", () => { if (nav.activa) terminarNav(false); h
     const t0 = performance.now();
     const paso = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
+    setTimeout(() => { el.textContent = fin; }, ms + 400); // por si el navegador pausa la animación
   }
 
   // Aparecer al bajar + línea del tiempo que se va llenando

@@ -83,17 +83,99 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 16px calc(7rem + env(safe-ar
 .hero .est { font-family: Oswald, sans-serif; letter-spacing: .3em; font-size: .8rem; opacity: .85; }
 .hero h1 { font-family: Rye, Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 13vw, 3.8rem); letter-spacing: .02em; margin: 4px 0 2px; text-shadow: 0 3px 0 #3d0709; }
 .hero .lema { font-family: Oswald, sans-serif; font-size: 1.15rem; letter-spacing: .04em; opacity: .95; }
-.btn-nosotros { position: absolute; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #ffffffa0; background: #2a170ecc; color: #fff; border-radius: 999px; padding: 6px 16px; font-family: Oswald, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); box-shadow: 0 8px 20px -10px #000; transition: transform .15s; }
-.btn-nosotros:active { transform: scale(.96); }
-.btn-nosotros svg { width: 18px; height: 18px; }
-.nos-portada { margin: 4px 0 14px; border-radius: 20px; min-height: 9rem; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff;
-  background: linear-gradient(180deg, #3a241730, #3d0709e6), url(img/fondo-portada.jpg) center 40% / cover, var(--rojo); }
-.nos-portada b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; }
-.nos-portada span { font-family: Oswald, sans-serif; letter-spacing: .25em; font-size: .8rem; opacity: .9; }
-.nos-texto p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 12px; }
-.nos-datos { list-style: none; padding: 0; margin: 16px 0 4px; display: grid; gap: 10px; }
-.nos-datos li { display: flex; gap: 12px; align-items: baseline; background: var(--papel); border-radius: 16px; padding: 12px 14px; border-left: 4px solid var(--rojo); }
-.nos-datos b { font-family: Rye, Georgia, serif; font-weight: 400; color: var(--rojo); font-size: 1.25rem; min-width: 4.2rem; }
+/* ---------- Botón "Nosotros" (con brillo que invita a tocar) ---------- */
+.btn-nosotros { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; overflow: hidden; border: 1.5px solid #ffffffb0; background: #2a170ecc; color: #fff; border-radius: 999px; padding: 6px 16px 6px 8px; font-family: Oswald, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); box-shadow: 0 8px 20px -10px #000; transition: transform .2s var(--ease); animation: nosLate 2.8s var(--ease) 1.2s 2; }
+.btn-nosotros::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #ffffff66 50%, transparent 70%); transform: translateX(-120%); animation: nosBrillo 3.6s ease-in-out 1s infinite; }
+.btn-nosotros .ico { width: 28px; height: 28px; border-radius: 50%; background: var(--rojo-2); display: grid; place-items: center; }
+.btn-nosotros svg { width: 16px; height: 16px; }
+.btn-nosotros:hover { transform: translateY(-2px) scale(1.03); }
+.btn-nosotros:active { transform: scale(.95); }
+@keyframes nosBrillo { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@keyframes nosLate { 0%, 100% { transform: none; } 12% { transform: scale(1.08); } 24% { transform: scale(.98); } 36% { transform: scale(1.05); } 48% { transform: none; } }
+
+/* ---------- Hoja "Nosotros": pantalla completa, oscura y con movimiento ---------- */
+dialog.hoja.hoja-nos { inset: 0; margin: 0; width: 100%; max-width: none; height: var(--alto); max-height: var(--alto); border-radius: 0; background: #1b0f0a; color: #f4efe0;
+  transform: scale(1.04); opacity: 0; transition: transform .55s var(--ease), opacity .45s, overlay .55s allow-discrete, display .55s allow-discrete; }
+dialog.hoja.hoja-nos[open] { transform: none; opacity: 1; }
+@starting-style { dialog.hoja.hoja-nos[open] { transform: scale(1.04); opacity: 0; } }
+dialog.hoja.hoja-nos .agarre, dialog.hoja.hoja-nos .hoja-cab { position: absolute; left: 0; right: 0; z-index: 5; }
+dialog.hoja.hoja-nos .agarre { top: 0; background: #ffffff55; }
+dialog.hoja.hoja-nos .hoja-cab { top: max(8px, env(safe-area-inset-top, 0px)); padding: 8px 14px; pointer-events: none; }
+dialog.hoja.hoja-nos .hoja-cab h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+dialog.hoja.hoja-nos .cerrar { pointer-events: auto; background: #00000066; color: #fff; backdrop-filter: blur(8px); border: 1px solid #ffffff40; border-radius: 50%; transition: transform .25s var(--ease); }
+dialog.hoja.hoja-nos .cerrar:hover { transform: rotate(90deg); }
+.nos-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+
+/* Portada */
+.nos-hero { position: relative; height: max(92svh, 34rem); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 22px 70px; overflow: hidden; isolation: isolate; }
+.nos-hero .fondo { position: absolute; inset: -6%; z-index: -2; background: url(img/fondo-portada.jpg) center 40% / cover; animation: nosZoom 18s ease-in-out infinite alternate; will-change: transform; }
+.nos-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 70% at 50% 100%, #1b0f0a 20%, #1b0f0ab0 55%, #3d070955 80%, #0000 100%), linear-gradient(180deg, #00000080, #0000 30%); }
+.nos-hero canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+@keyframes nosZoom { from { transform: scale(1) translateY(0); } to { transform: scale(1.12) translateY(-2%); } }
+.nos-hero .sello { position: absolute; top: 74px; right: -30px; width: 230px; opacity: .16; filter: brightness(0) invert(1); transform: rotate(-8deg); animation: nosFlota 6s ease-in-out infinite; }
+@keyframes nosFlota { 50% { transform: rotate(-4deg) translateY(-10px); } }
+.nos-kicker { font-family: Oswald, sans-serif; letter-spacing: .35em; font-size: .85rem; color: var(--dorado, #e9b44c); }
+.nos-titulo { font-family: Rye, Georgia, serif; font-weight: 400; font-size: clamp(3rem, 15vw, 5.4rem); line-height: .95; margin: 8px 0 10px; text-shadow: 0 4px 0 #3d0709, 0 18px 40px #000; }
+.nos-titulo span { display: inline-block; opacity: 0; transform: translateY(40px) rotate(8deg); }
+.hoja-nos[open] .nos-titulo span { animation: nosLetra .7s var(--ease) forwards; animation-delay: calc(.25s + var(--i) * 55ms); }
+@keyframes nosLetra { to { opacity: 1; transform: none; } }
+.nos-anios { display: flex; align-items: baseline; gap: 10px; font-family: Oswald, sans-serif; font-size: 1.15rem; opacity: 0; }
+.hoja-nos[open] .nos-anios { animation: nosSube .8s var(--ease) 1s forwards; }
+.nos-anios b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 3.2rem; line-height: 1; color: #fff; background: linear-gradient(180deg, #ffe7b0, #e9b44c 60%, #b5651d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes nosSube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.nos-bajar { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; border: 0; background: none; color: #f4efe0; display: grid; justify-items: center; gap: 2px; font-family: Oswald, sans-serif; letter-spacing: .2em; font-size: .75rem; opacity: .85; }
+.nos-bajar svg { width: 26px; height: 26px; animation: nosRebota 1.6s ease-in-out infinite; }
+@keyframes nosRebota { 50% { transform: translateY(7px); } }
+
+/* Cinta que corre */
+.nos-cinta { overflow: hidden; background: var(--rojo); border-block: 2px solid #e9b44c; transform: rotate(-2deg) scale(1.04); margin: -26px 0 10px; position: relative; z-index: 2; box-shadow: 0 10px 30px -10px #000; }
+.nos-cinta div { display: flex; width: max-content; animation: nosCinta 22s linear infinite; }
+.nos-cinta span { font-family: Rye, Georgia, serif; font-size: 1.25rem; padding: 10px 18px; white-space: nowrap; }
+.nos-cinta i { color: #e9b44c; font-style: normal; }
+@keyframes nosCinta { to { transform: translateX(-50%); } }
+
+/* Secciones */
+.nos-sec { padding: 34px 22px; max-width: 40rem; margin: 0 auto; }
+.nos-sec h3 { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 14px; }
+.nos-sec h3 em { font-style: normal; color: #e9b44c; }
+.nos-sec p { font-size: 1.08rem; line-height: 1.65; color: #e9dfc9; margin-bottom: 12px; }
+.rev-n { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rev-n.ve { opacity: 1; transform: none; }
+
+/* Números grandes */
+.nos-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nos-stats div { background: linear-gradient(160deg, #3a2417, #24140d); border: 1px solid #ffffff1a; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: inset 0 1px 0 #ffffff14; }
+.nos-stats b { display: block; font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; color: #e9b44c; line-height: 1.1; }
+.nos-stats span { font-family: Oswald, sans-serif; font-size: .85rem; letter-spacing: .06em; color: #d8cdb6; }
+
+/* Línea del tiempo que se dibuja al bajar */
+.nos-linea { position: relative; padding-left: 34px; margin-top: 8px; }
+.nos-linea::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: #ffffff1a; }
+.nos-linea .progreso { position: absolute; left: 11px; top: 6px; width: 3px; border-radius: 3px; height: calc((100% - 12px) * var(--p, 0)); background: linear-gradient(#e9b44c, var(--rojo-2)); box-shadow: 0 0 12px #e9b44c; }
+.nos-paso { position: relative; margin-bottom: 26px; }
+.nos-paso::before { content: ""; position: absolute; left: -30px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #1b0f0a; border: 3px solid #e9b44c; transition: background .4s, box-shadow .4s; }
+.nos-paso.ve::before { background: #e9b44c; box-shadow: 0 0 0 6px #e9b44c33; }
+.nos-paso b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 1.6rem; color: #e9b44c; display: block; }
+.nos-paso p { margin: 4px 0 0; }
+
+/* Botones de acción */
+.nos-acc { display: grid; gap: 10px; padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); }
+.nos-acc button, .nos-acc a { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; padding: 15px; font-weight: 800; font-size: 1.1rem; text-decoration: none; border: 0; transition: transform .15s; }
+.nos-acc button:active, .nos-acc a:active { transform: scale(.97); }
+.nos-acc .uno { background: linear-gradient(180deg, #f2c35f, #d99a2b); color: #3a1a08; box-shadow: 0 12px 30px -12px #e9b44c; }
+.nos-acc .dos { background: #ffffff12; color: #f4efe0; border: 1px solid #ffffff2a; }
+.nos-acc svg { width: 22px; height: 22px; }
+.nos-firma { text-align: center; font-family: Oswald, sans-serif; letter-spacing: .3em; font-size: .75rem; color: #a8987d; padding: 6px 0 30px; }
+
+@media (min-width: 900px) {
+  dialog.hoja.hoja-nos { inset: 0; margin: auto; width: min(52rem, 94vw); height: calc(var(--alto) * 92 / 100); border-radius: 30px; }
+  .nos-hero { height: 34rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-nosotros, .btn-nosotros::after, .nos-hero .fondo, .nos-hero .sello, .nos-cinta div, .nos-bajar svg { animation: none !important; }
+  .nos-titulo span, .nos-anios { opacity: 1; transform: none; animation: none !important; }
+  .rev-n { opacity: 1; transform: none; transition: none; }
+}
 .estrellas { margin: 14px 0 18px; display: flex; gap: 8px; flex-wrap: wrap; }
 .estrellas span svg { width: 16px; height: 16px; }
 .estrellas span { display: inline-flex; align-items: center; gap: 6px; background: #ffffff1f; border: 1px solid #ffffff33; border-radius: 999px; padding: 5px 12px; font-size: .82rem; font-weight: 700; }
@@ -347,7 +429,7 @@ dialog.hoja-mapa.completo { position: fixed; inset: 0; top: 0; bottom: auto; mar
 
 <main>
   <section class="hero" aria-labelledby="titulo">
-    <button class="btn-nosotros" type="button" id="btnNosotros" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Nosotros</button>
+    <button class="btn-nosotros" type="button" id="btnNosotros" aria-haspopup="dialog"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/></svg></span>Nosotros</button>
 
     <p class="est">— EST. 1977 —</p>
     <h1 id="titulo">Gil's</h1>
@@ -418,21 +500,52 @@ dialog.hoja-mapa.completo { position: fixed; inset: 0; top: 0; bottom: auto; mar
 </dialog>
 
 <!-- Hoja: nosotros (nuestra historia) -->
-<dialog class="hoja" id="hojaNosotros" aria-labelledby="nosT" closedby="any">
+<dialog class="hoja hoja-nos" id="hojaNosotros" aria-labelledby="nosT" closedby="any">
   <div class="agarre" aria-hidden="true"></div>
   <div class="hoja-cab"><h2 id="nosT">Nosotros</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
-  <div class="hoja-cuerpo">
-    <div class="nos-portada"><span>— EST. 1977 —</span><b>Nuestra historia</b></div>
-    <div class="nos-texto">
-      <p>Gil's Restaurant abrió sus puertas en 1977 en la Zona Centro de Ciudad Lerdo, Durango. Desde entonces, nuestra especialidad ha sido la misma: carne asada al carbón, preparada al momento y servida con frijoles charros, tortillas, salsas y cebollas asadas.</p>
-      <p>Por nuestra mesa han pasado varias generaciones de familias laguneras. Seguimos cocinando con la misma receta y el mismo fuego, con el sabor del viejo oeste que nos distingue.</p>
-      <p>Hoy también te llevamos tu pedido a casa, o lo puedes pasar a recoger ya listo.</p>
-    </div>
-    <ul class="nos-datos">
-      <li><b>1977</b><span>Abrimos en Calle Centenario 277, Zona Centro, Cd. Lerdo</span></li>
-      <li><b>Al carbón</b><span>Tacos, cortes, parrilladas y kilos de carne asada</span></li>
-      <li><b>Hoy</b><span>Servicio a domicilio y para recoger: 871 715 1541</span></li>
-    </ul>
+  <div class="nos-scroll" id="nosScroll">
+    <header class="nos-hero">
+      <div class="fondo" id="nosFondo" aria-hidden="true"></div>
+      <canvas id="nosChispas" aria-hidden="true"></canvas>
+      <img class="sello" src="img/logo.png" alt="" width="760" height="352">
+      <p class="nos-kicker">— NUESTRA HISTORIA —</p>
+      <p class="nos-titulo" aria-label="Desde 1977"></p>
+      <p class="nos-anios"><b id="nosAnios">0</b> años al carbón</p>
+      <button class="nos-bajar" type="button" id="nosBajar" aria-label="Ver nuestra historia">CONÓCENOS<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    </header>
+
+    <div class="nos-cinta" aria-hidden="true"><div id="nosCinta"></div></div>
+
+    <section class="nos-sec" id="nosHistoria">
+      <h3 class="rev-n">El sabor del <em>viejo oeste</em></h3>
+      <p class="rev-n">Gil's Restaurant abrió sus puertas en 1977 en la Zona Centro de Ciudad Lerdo, Durango. Desde entonces, nuestra especialidad ha sido la misma: carne asada al carbón, preparada al momento y servida con frijoles charros, tortillas, salsas y cebollas asadas.</p>
+      <p class="rev-n">Por nuestra mesa han pasado varias generaciones de familias laguneras. Seguimos cocinando con la misma receta y el mismo fuego.</p>
+    </section>
+
+    <section class="nos-sec">
+      <div class="nos-stats rev-n">
+        <div><b data-cuenta="anios">0</b><span>años</span></div>
+        <div><b>100%</b><span>al carbón</span></div>
+        <div><b data-cuenta="4">0</b><span>cortes</span></div>
+      </div>
+    </section>
+
+    <section class="nos-sec">
+      <h3 class="rev-n">Nuestro <em>camino</em></h3>
+      <div class="nos-linea" id="nosLinea">
+        <span class="progreso" aria-hidden="true"></span>
+        <div class="nos-paso rev-n"><b>1977</b><p>Abrimos en Calle Centenario 277, Zona Centro, Cd. Lerdo.</p></div>
+        <div class="nos-paso rev-n"><b>Al carbón</b><p>Tacos, cortes, parrilladas y kilos de carne asada: la receta de siempre, con el mismo fuego.</p></div>
+        <div class="nos-paso rev-n"><b>Hoy</b><p>Te lo llevamos a tu casa o lo pasas a recoger ya listo. Pide al 871 715 1541.</p></div>
+      </div>
+    </section>
+
+    <section class="nos-sec nos-acc rev-n">
+      <button class="uno" type="button" id="nosMenu">Ver el menú y pedir<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+      <button class="dos" type="button" id="nosMapa"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</button>
+      <a class="dos" href="tel:+528717151541"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 871 715 1541</a>
+    </section>
+    <p class="nos-firma">★ GIL'S RESTAURANT · DESDE 1977 ★</p>
   </div>
 </dialog>
 
@@ -1077,7 +1190,67 @@ $("#btnVoz").addEventListener("click", () => {
 hojaMapa.addEventListener("close", () => { if (nav.activa) terminarNav(false); hojaMapa.classList.remove("completo"); });
 
 // ===== Nosotros =====
-$("#btnNosotros").addEventListener("click", () => $("#hojaNosotros").showModal());
+(() => {
+  const hoja = $("#hojaNosotros"), scroll = $("#nosScroll"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const anios = new Date().getFullYear() - 1977;
+  // Título letra por letra y cinta con platillos
+  let n = 0;
+  $(".nos-titulo").innerHTML = ["Desde", "1977"].map((p) => [...p].map((ch) => `<span aria-hidden="true" style="--i:${n++}">${ch}</span>`).join("")).join("<br>");
+  const frase = ["Carne asada", "Al carbón", "Tacos", "Cortes", "Parrilladas", "Kilos para llevar", "Desde 1977"].map((t) => `<span>${t} <i>★</i></span>`).join("");
+  $("#nosCinta").innerHTML = frase + frase;
+
+  // Números que cuentan hacia arriba
+  function contar(el, fin, ms = 1400) {
+    if (quieto) { el.textContent = fin; return; }
+    const t0 = performance.now();
+    const paso = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+
+  // Aparecer al bajar + línea del tiempo que se va llenando
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("ve");
+    e.target.querySelectorAll("[data-cuenta]").forEach((b) => contar(b, b.dataset.cuenta === "anios" ? anios : +b.dataset.cuenta));
+    io.unobserve(e.target);
+  }), { root: scroll, threshold: .2 });
+  const linea = $("#nosLinea");
+  scroll.addEventListener("scroll", () => {
+    const r = linea.getBoundingClientRect(), h = scroll.clientHeight;
+    linea.style.setProperty("--p", Math.max(0, Math.min(1, (h * .75 - r.top) / r.height)).toFixed(3));
+    if (!quieto) $("#nosFondo").style.translate = `0 ${Math.min(scroll.scrollTop * .35, 300)}px`; // paralaje
+  }, { passive: true });
+
+  // Chispas de carbón subiendo en la portada
+  const cv = $("#nosChispas"), cx = cv.getContext("2d");
+  let chispas = [], vivo = false;
+  function animar() {
+    if (!vivo) return;
+    const w = cv.width = cv.offsetWidth * devicePixelRatio, h = cv.height = cv.offsetHeight * devicePixelRatio;
+    if (chispas.length < 70) chispas.push({ x: Math.random() * w, y: h + 10, r: (Math.random() * 2.2 + .8) * devicePixelRatio, v: (Math.random() * 1.2 + .5) * devicePixelRatio, o: Math.random() * 6.28, a: 1 });
+    cx.clearRect(0, 0, w, h);
+    chispas = chispas.filter((c) => {
+      c.y -= c.v; c.o += .03; c.x += Math.sin(c.o) * .6 * devicePixelRatio; c.a -= .0035;
+      cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.28);
+      cx.fillStyle = `rgba(255,${150 + Math.floor(c.a * 80)},60,${Math.max(0, c.a)})`; cx.shadowColor = "#ff8a2a"; cx.shadowBlur = 12;
+      cx.fill();
+      return c.a > 0 && c.y > -10;
+    });
+    requestAnimationFrame(animar);
+  }
+
+  $("#btnNosotros").addEventListener("click", () => {
+    scroll.scrollTop = 0; linea.style.setProperty("--p", 0);
+    hoja.showModal();
+    contar($("#nosAnios"), anios, 1800);
+    hoja.querySelectorAll(".rev-n").forEach((el) => io.observe(el));
+    if (!quieto) { vivo = true; chispas = []; requestAnimationFrame(animar); }
+  });
+  hoja.addEventListener("close", () => { vivo = false; });
+  $("#nosBajar").addEventListener("click", () => $("#nosHistoria").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }));
+  $("#nosMenu").addEventListener("click", () => { hoja.close(); $("#menu").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }); });
+  $("#nosMapa").addEventListener("click", () => { hoja.close(); $("#btnMapa").click(); });
+})();
 
 // Cerrar hojas: botón X, tocar afuera (también en navegadores sin closedby) y deslizar hacia abajo
 document.querySelectorAll("dialog.hoja").forEach((dlg) => {

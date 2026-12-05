@@ -1,0 +1,13 @@
+Fotos de la seccion 'Nosotros' del menu digital.
+
+Guarda aqui las fotos con estos nombres (JPG):
+  portada.jpg     foto antigua para la portada (horizontal)
+  fundador.jpg    retrato del fundador (vertical, 4:5)
+  comienzo-1.jpg  fotos del comienzo (cuadradas se ven mejor)
+  comienzo-2.jpg
+  comienzo-3.jpg
+  comienzo-4.jpg
+
+El nombre del fundador, su historia y los pies de foto se cambian en index.html,
+buscando 'const NOSOTROS'. Mientras falte una foto se ve un marco que dice 'Foto pendiente'.
+Tamano recomendado: 1200 px de ancho maximo, para que cargue rapido.

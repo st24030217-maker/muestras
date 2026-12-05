@@ -83,97 +83,137 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 16px calc(7rem + env(safe-ar
 .hero .est { font-family: Oswald, sans-serif; letter-spacing: .3em; font-size: .8rem; opacity: .85; }
 .hero h1 { font-family: Rye, Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 13vw, 3.8rem); letter-spacing: .02em; margin: 4px 0 2px; text-shadow: 0 3px 0 #3d0709; }
 .hero .lema { font-family: Oswald, sans-serif; font-size: 1.15rem; letter-spacing: .04em; opacity: .95; }
-/* ---------- Botón "Nosotros" (con brillo que invita a tocar) ---------- */
-.btn-nosotros { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; overflow: hidden; border: 1.5px solid #ffffffb0; background: #2a170ecc; color: #fff; border-radius: 999px; padding: 6px 16px 6px 8px; font-family: Oswald, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); box-shadow: 0 8px 20px -10px #000; transition: transform .2s var(--ease); animation: nosLate 2.8s var(--ease) 1.2s 2; }
-.btn-nosotros::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #ffffff66 50%, transparent 70%); transform: translateX(-120%); animation: nosBrillo 3.6s ease-in-out 1s infinite; }
-.btn-nosotros .ico { width: 28px; height: 28px; border-radius: 50%; background: var(--rojo-2); display: grid; place-items: center; }
-.btn-nosotros svg { width: 16px; height: 16px; }
-.btn-nosotros:hover { transform: translateY(-2px) scale(1.03); }
-.btn-nosotros:active { transform: scale(.95); }
-@keyframes nosBrillo { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
-@keyframes nosLate { 0%, 100% { transform: none; } 12% { transform: scale(1.08); } 24% { transform: scale(.98); } 36% { transform: scale(1.05); } 48% { transform: none; } }
+/* ---------- Botón "Nosotros" (elegante; muestra la foto del fundador cuando esté) ---------- */
+.btn-nosotros { position: absolute; top: 16px; right: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 10px; overflow: hidden; border: 1px solid #f3e3bf8c; background: #1d120bb8; color: #f6ecd6; border-radius: 999px; padding: 6px 18px 6px 6px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.02rem; letter-spacing: .02em; backdrop-filter: blur(8px); box-shadow: 0 10px 24px -14px #000; transition: transform .35s var(--ease), background .35s; }
+.btn-nosotros::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #fff3d62e 50%, transparent 65%); transform: translateX(-130%); animation: nosBrillo 7s ease-in-out 2s infinite; }
+.btn-nosotros .ico { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #f3e3bf; background: #a8823a center / cover; display: grid; place-items: center; color: #fff8e6; filter: sepia(.25); }
+.btn-nosotros .ico.con-foto svg { display: none; }
+.btn-nosotros svg { width: 15px; height: 15px; }
+.btn-nosotros:hover { transform: translateY(-2px); background: #1d120bdd; }
+.btn-nosotros:active { transform: scale(.97); }
+@keyframes nosBrillo { 0%, 70% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
 
-/* ---------- Hoja "Nosotros": pantalla completa, oscura y con movimiento ---------- */
-dialog.hoja.hoja-nos { inset: 0; margin: 0; width: 100%; max-width: none; height: var(--alto); max-height: var(--alto); border-radius: 0; background: #1b0f0a; color: #f4efe0;
-  transform: scale(1.04); opacity: 0; transition: transform .55s var(--ease), opacity .45s, overlay .55s allow-discrete, display .55s allow-discrete; }
+/* ---------- Hoja "Nosotros": álbum elegante en papel crema ---------- */
+dialog.hoja.hoja-nos { --oro: #a8823a; --tinta-n: #2b1a10; --papel-n: #f6efe0; inset: 0; margin: 0; width: 100%; max-width: none; height: var(--alto); max-height: var(--alto); border-radius: 0; color: var(--tinta-n);
+  background: radial-gradient(120% 60% at 50% 0%, #fffaf0 0%, var(--papel-n) 55%, #efe4cd 100%);
+  transform: translateY(24px); opacity: 0; transition: transform .7s var(--ease), opacity .6s, overlay .7s allow-discrete, display .7s allow-discrete; }
 dialog.hoja.hoja-nos[open] { transform: none; opacity: 1; }
-@starting-style { dialog.hoja.hoja-nos[open] { transform: scale(1.04); opacity: 0; } }
+@starting-style { dialog.hoja.hoja-nos[open] { transform: translateY(24px); opacity: 0; } }
 dialog.hoja.hoja-nos .agarre, dialog.hoja.hoja-nos .hoja-cab { position: absolute; left: 0; right: 0; z-index: 5; }
-dialog.hoja.hoja-nos .agarre { top: 0; background: #ffffff55; }
+dialog.hoja.hoja-nos .agarre { top: 0; background: #2b1a1026; }
 dialog.hoja.hoja-nos .hoja-cab { top: max(8px, env(safe-area-inset-top, 0px)); padding: 8px 14px; pointer-events: none; }
 dialog.hoja.hoja-nos .hoja-cab h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-dialog.hoja.hoja-nos .cerrar { pointer-events: auto; background: #00000066; color: #fff; backdrop-filter: blur(8px); border: 1px solid #ffffff40; border-radius: 50%; transition: transform .25s var(--ease); }
+dialog.hoja.hoja-nos .cerrar { pointer-events: auto; background: #f6efe0e6; color: var(--tinta-n); border: 1px solid #2b1a1026; border-radius: 50%; backdrop-filter: blur(8px); box-shadow: 0 6px 18px -10px #2b1a10; transition: transform .35s var(--ease); }
 dialog.hoja.hoja-nos .cerrar:hover { transform: rotate(90deg); }
+dialog.hoja.hoja-nos .cerrar:focus-visible, .nos-v-cerrar:focus-visible { outline: 2px solid #a8823a; outline-offset: 3px; }
 .nos-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
 
-/* Portada */
-.nos-hero { position: relative; height: max(92svh, 34rem); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 22px 70px; overflow: hidden; isolation: isolate; }
-.nos-hero .fondo { position: absolute; inset: -6%; z-index: -2; background: url(img/fondo-portada.jpg) center 40% / cover; animation: nosZoom 18s ease-in-out infinite alternate; will-change: transform; }
-.nos-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 70% at 50% 100%, #1b0f0a 20%, #1b0f0ab0 55%, #3d070955 80%, #0000 100%), linear-gradient(180deg, #00000080, #0000 30%); }
-.nos-hero canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-@keyframes nosZoom { from { transform: scale(1) translateY(0); } to { transform: scale(1.12) translateY(-2%); } }
-.nos-hero .sello { position: absolute; top: 74px; right: -30px; width: 230px; opacity: .16; filter: brightness(0) invert(1); transform: rotate(-8deg); animation: nosFlota 6s ease-in-out infinite; }
-@keyframes nosFlota { 50% { transform: rotate(-4deg) translateY(-10px); } }
-.nos-kicker { font-family: Oswald, sans-serif; letter-spacing: .35em; font-size: .85rem; color: var(--dorado, #e9b44c); }
-.nos-titulo { font-family: Rye, Georgia, serif; font-weight: 400; font-size: clamp(3rem, 15vw, 5.4rem); line-height: .95; margin: 8px 0 10px; text-shadow: 0 4px 0 #3d0709, 0 18px 40px #000; }
-.nos-titulo span { display: inline-block; opacity: 0; transform: translateY(40px) rotate(8deg); }
-.hoja-nos[open] .nos-titulo span { animation: nosLetra .7s var(--ease) forwards; animation-delay: calc(.25s + var(--i) * 55ms); }
-@keyframes nosLetra { to { opacity: 1; transform: none; } }
-.nos-anios { display: flex; align-items: baseline; gap: 10px; font-family: Oswald, sans-serif; font-size: 1.15rem; opacity: 0; }
-.hoja-nos[open] .nos-anios { animation: nosSube .8s var(--ease) 1s forwards; }
-.nos-anios b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 3.2rem; line-height: 1; color: #fff; background: linear-gradient(180deg, #ffe7b0, #e9b44c 60%, #b5651d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@keyframes nosSube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.nos-bajar { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; border: 0; background: none; color: #f4efe0; display: grid; justify-items: center; gap: 2px; font-family: Oswald, sans-serif; letter-spacing: .2em; font-size: .75rem; opacity: .85; }
-.nos-bajar svg { width: 26px; height: 26px; animation: nosRebota 1.6s ease-in-out infinite; }
-@keyframes nosRebota { 50% { transform: translateY(7px); } }
+/* Tipografía del álbum */
+.hoja-nos .nos-etiqueta, .hoja-nos .nos-sec p.nos-etiqueta { margin: 0; line-height: 1.4; font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .32em; font-size: .74rem; color: var(--oro); }
+.hoja-nos h3, .nos-titulo { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: var(--tinta-n); letter-spacing: -.01em; }
+.hoja-nos h3 em, .nos-titulo em { font-style: italic; color: var(--oro); }
+.nos-orn { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--oro); font-size: .7rem; margin: 14px 0; }
+.nos-orn span { width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--oro)); }
+.nos-orn span:last-child { transform: scaleX(-1); }
 
-/* Cinta que corre */
-.nos-cinta { overflow: hidden; background: var(--rojo); border-block: 2px solid #e9b44c; transform: rotate(-2deg) scale(1.04); margin: -26px 0 10px; position: relative; z-index: 2; box-shadow: 0 10px 30px -10px #000; }
-.nos-cinta div { display: flex; width: max-content; animation: nosCinta 22s linear infinite; }
-.nos-cinta span { font-family: Rye, Georgia, serif; font-size: 1.25rem; padding: 10px 18px; white-space: nowrap; }
-.nos-cinta i { color: #e9b44c; font-style: normal; }
-@keyframes nosCinta { to { transform: translateX(-50%); } }
+/* Portada */
+.nos-portada { text-align: center; padding: 74px 22px 10px; max-width: 44rem; margin: 0 auto; }
+.nos-titulo { font-size: clamp(2.6rem, 11vw, 3.8rem); line-height: 1.02; margin-top: 10px; }
+.nos-portada-foto { position: relative; margin: 6px auto 0; padding: 10px; background: #fffdf7; border: 1px solid #2b1a101a; box-shadow: 0 30px 50px -34px #2b1a10, 0 2px 0 #2b1a100d; border-radius: 4px; overflow: hidden; }
+.nos-portada-foto > div { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; }
+.nos-portada-foto img { width: 100%; height: 110%; object-fit: cover; filter: sepia(.35) saturate(.85) contrast(1.02); animation: nosRespira 22s ease-in-out infinite alternate; }
+@keyframes nosRespira { from { transform: scale(1); } to { transform: scale(1.07); } }
+.nos-anios { margin: 18px auto 0; max-width: 22rem; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; line-height: 1.5; color: #5b4636; }
+.nos-anios b { font-style: normal; font-weight: 400; font-size: 1.5rem; color: var(--oro); }
 
 /* Secciones */
-.nos-sec { padding: 34px 22px; max-width: 40rem; margin: 0 auto; }
-.nos-sec h3 { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 14px; }
-.nos-sec h3 em { font-style: normal; color: #e9b44c; }
-.nos-sec p { font-size: 1.08rem; line-height: 1.65; color: #e9dfc9; margin-bottom: 12px; }
-.rev-n { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.nos-sec { padding: 30px 24px; max-width: 38rem; margin: 0 auto; }
+.nos-sec p { font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.75; color: #3d2b1f; margin-bottom: 14px; }
+.nos-capitular::first-letter { float: left; font-family: Rye, Georgia, serif; font-size: 3.6rem; line-height: .9; padding: 6px 10px 0 0; color: var(--rojo); }
+.nos-encabezado { text-align: center; margin-bottom: 18px; }
+.nos-encabezado h3 { font-size: 2.1rem; margin-top: 6px; }
+.nos-ayuda { font-family: Barlow, system-ui, sans-serif !important; font-size: .85rem !important; color: #8a7562 !important; margin: 6px 0 0 !important; }
+.rev-n { opacity: 0; transform: translateY(22px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
 .rev-n.ve { opacity: 1; transform: none; }
 
-/* Números grandes */
-.nos-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.nos-stats div { background: linear-gradient(160deg, #3a2417, #24140d); border: 1px solid #ffffff1a; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: inset 0 1px 0 #ffffff14; }
-.nos-stats b { display: block; font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; color: #e9b44c; line-height: 1.1; }
-.nos-stats span { font-family: Oswald, sans-serif; font-size: .85rem; letter-spacing: .06em; color: #d8cdb6; }
+/* Marcos de foto (con "Foto pendiente" mientras no haya foto) */
+.nos-foto { position: relative; display: block; overflow: hidden; background: linear-gradient(145deg, #e9dcc2, #d8c6a3); }
+.nos-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.3) saturate(.85); transition: transform 1.2s var(--ease), filter .6s; }
+.nos-foto.vacia img { display: none; }
+.nos-foto.vacia::after { content: "Foto pendiente"; position: absolute; inset: 0; display: grid; place-items: center; padding-top: 46px; font-family: Georgia, serif; font-style: italic; font-size: .95rem; color: #7a6450;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8823a' stroke-width='1.4'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center calc(50% - 14px) / 40px no-repeat; }
 
-/* Línea del tiempo que se dibuja al bajar */
-.nos-linea { position: relative; padding-left: 34px; margin-top: 8px; }
-.nos-linea::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: #ffffff1a; }
-.nos-linea .progreso { position: absolute; left: 11px; top: 6px; width: 3px; border-radius: 3px; height: calc((100% - 12px) * var(--p, 0)); background: linear-gradient(#e9b44c, var(--rojo-2)); box-shadow: 0 0 12px #e9b44c; }
-.nos-paso { position: relative; margin-bottom: 26px; }
-.nos-paso::before { content: ""; position: absolute; left: -30px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #1b0f0a; border: 3px solid #e9b44c; transition: background .4s, box-shadow .4s; }
-.nos-paso.ve::before { background: #e9b44c; box-shadow: 0 0 0 6px #e9b44c33; }
-.nos-paso b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 1.6rem; color: #e9b44c; display: block; }
-.nos-paso p { margin: 4px 0 0; }
+/* Fundador */
+.nos-fundador { text-align: center; }
+.nos-fundador figure { margin: 14px auto 0; width: min(19rem, 82%); padding: 12px 12px 18px; background: #fffdf7; border: 1px solid #2b1a101a; border-radius: 4px; box-shadow: 0 34px 50px -34px #2b1a10; transform: rotate(-1.5deg); transition: transform .8s var(--ease); }
+.nos-fundador figure.ve { transform: rotate(-1.5deg); }
+.nos-fundador figure:hover { transform: rotate(0deg) translateY(-4px); }
+.nos-foto.retrato { aspect-ratio: 4 / 5; border-radius: 2px; }
+.nos-fundador figcaption { margin-top: 14px; display: grid; gap: 2px; }
+.nos-fundador figcaption b { font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; color: var(--tinta-n); }
+.nos-fundador figcaption span { font-family: Oswald, sans-serif; letter-spacing: .25em; text-transform: uppercase; font-size: .7rem; color: var(--oro); }
+.nos-cita { position: relative; margin-top: 26px !important; font-style: italic; font-size: 1.15rem !important; color: #4a3527 !important; padding: 0 8px; }
+.nos-cita::before { content: "“"; display: block; font-size: 3.4rem; line-height: .6; color: var(--oro); margin-bottom: 4px; }
 
-/* Botones de acción */
-.nos-acc { display: grid; gap: 10px; padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); }
-.nos-acc button, .nos-acc a { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; padding: 15px; font-weight: 800; font-size: 1.1rem; text-decoration: none; border: 0; transition: transform .15s; }
-.nos-acc button:active, .nos-acc a:active { transform: scale(.97); }
-.nos-acc .uno { background: linear-gradient(180deg, #f2c35f, #d99a2b); color: #3a1a08; box-shadow: 0 12px 30px -12px #e9b44c; }
-.nos-acc .dos { background: #ffffff12; color: #f4efe0; border: 1px solid #ffffff2a; }
-.nos-acc svg { width: 22px; height: 22px; }
-.nos-firma { text-align: center; font-family: Oswald, sans-serif; letter-spacing: .3em; font-size: .75rem; color: #a8987d; padding: 6px 0 30px; }
+/* Galería de los comienzos */
+.nos-sec-ancha { max-width: 54rem; padding-inline: 0; }
+.nos-sec-ancha .nos-encabezado { padding-inline: 24px; }
+.nos-galeria { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 24px 26px; scrollbar-width: none; }
+.nos-galeria::-webkit-scrollbar { display: none; }
+.nos-tarjeta { flex: none; width: min(72%, 17rem); scroll-snap-align: center; border: 1px solid #2b1a101a; background: #fffdf7; padding: 10px 10px 14px; border-radius: 4px; box-shadow: 0 24px 34px -28px #2b1a10; text-align: center; color: inherit; transition: transform .5s var(--ease), box-shadow .5s; }
+.nos-tarjeta:nth-child(odd) { transform: rotate(-1deg); }
+.nos-tarjeta:nth-child(even) { transform: rotate(1deg); }
+.nos-tarjeta:hover, .nos-tarjeta:focus-visible { transform: translateY(-6px) rotate(0); box-shadow: 0 30px 40px -26px #2b1a10; }
+.nos-tarjeta:hover img { transform: scale(1.05); filter: sepia(.1) saturate(1); }
+.nos-tarjeta .nos-foto { aspect-ratio: 1; border-radius: 2px; }
+.nos-tarjeta .pie { display: block; margin-top: 10px; font-family: Georgia, serif; font-style: italic; font-size: .98rem; color: #4a3527; }
+.nos-puntos { display: flex; justify-content: center; gap: 8px; }
+.nos-puntos i { width: 6px; height: 6px; border-radius: 6px; background: #2b1a1026; transition: width .4s var(--ease), background .4s; }
+.nos-puntos i.act { width: 22px; background: var(--oro); }
+
+/* Línea del tiempo */
+.nos-linea { list-style: none; padding: 0 0 0 26px; margin: 0; border-left: 1px solid #a8823a66; }
+.nos-linea li { position: relative; padding-bottom: 22px; }
+.nos-linea li::before { content: ""; position: absolute; left: -31px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--papel-n); border: 1px solid var(--oro); transition: background .8s; }
+.nos-linea li.ve::before { background: var(--oro); }
+.nos-linea b { font-family: Georgia, serif; font-weight: 400; font-style: italic; font-size: 1.4rem; color: var(--oro); }
+.nos-linea p { margin: 2px 0 0 !important; }
+
+/* Cierre */
+.nos-cierre { text-align: center; padding-bottom: max(34px, env(safe-area-inset-bottom, 0px)); }
+.nos-gracias { font-style: italic; font-size: 1.3rem !important; color: var(--tinta-n) !important; margin-bottom: 22px !important; }
+.nos-btn { width: 100%; max-width: 22rem; border: 0; border-radius: 999px; padding: 16px 22px; background: var(--tinta-n); color: #f6efe0; font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: .95rem; box-shadow: 0 16px 30px -18px #2b1a10; transition: transform .3s var(--ease), background .3s; }
+.nos-btn:hover { background: var(--rojo); transform: translateY(-2px); }
+.nos-links { display: flex; justify-content: center; gap: 22px; margin-top: 16px; flex-wrap: wrap; }
+.nos-links button, .nos-links a { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: #5b4636; font-family: Georgia, serif; font-style: italic; font-size: 1.02rem; text-decoration: none; border-bottom: 1px solid #a8823a66; padding: 6px 2px; }
+.nos-links svg { width: 18px; height: 18px; color: var(--oro); }
+.nos-firma { margin-top: 30px !important; font-family: Oswald, sans-serif !important; text-transform: uppercase; letter-spacing: .35em; font-size: .68rem !important; color: #9a8570 !important; }
+
+/* Visor de fotos */
+.nos-visor { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 60px 16px; background: #140c08; opacity: 0; transition: opacity .35s; }
+.nos-visor.ve { opacity: 1; }
+.nos-visor[hidden] { display: none; }
+.nos-visor figure { margin: 0; width: min(100%, 40rem); transform: scale(.96); transition: transform .45s var(--ease); }
+.nos-visor.ve figure { transform: none; }
+.nos-foto.grande { max-height: 74vh; aspect-ratio: auto; background: none; }
+.nos-foto.grande img { height: auto; max-height: 74vh; object-fit: contain; filter: none; }
+.nos-foto.grande.vacia { aspect-ratio: 4 / 3; background: linear-gradient(145deg, #3a2a1e, #2a1d14); }
+.nos-visor figcaption { margin-top: 14px; text-align: center; color: #efe4cd; font-family: Georgia, serif; font-style: italic; }
+.nos-v-cerrar, .nos-v-flecha { position: absolute; border: 1px solid #ffffff33; background: #ffffff14; color: #f6efe0; border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; }
+.nos-v-cerrar { top: max(14px, env(safe-area-inset-top, 0px)); right: 14px; }
+.nos-v-cerrar svg, .nos-v-flecha svg { width: 22px; height: 22px; }
+.nos-v-flecha { top: 50%; translate: 0 -50%; }
+.nos-v-flecha.ant { left: 10px; }
+.nos-v-flecha.sig { right: 10px; }
 
 @media (min-width: 900px) {
-  dialog.hoja.hoja-nos { inset: 0; margin: auto; width: min(52rem, 94vw); height: calc(var(--alto) * 92 / 100); border-radius: 30px; }
-  .nos-hero { height: 34rem; }
+  dialog.hoja.hoja-nos { inset: 0; margin: auto; width: min(54rem, 94vw); height: calc(var(--alto) * 92 / 100); border-radius: 26px; }
+  .nos-fundador { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 10px 34px; text-align: left; }
+  .nos-fundador .nos-etiqueta { grid-column: 1 / -1; text-align: center; }
+  .nos-fundador figure { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn-nosotros, .btn-nosotros::after, .nos-hero .fondo, .nos-hero .sello, .nos-cinta div, .nos-bajar svg { animation: none !important; }
-  .nos-titulo span, .nos-anios { opacity: 1; transform: none; animation: none !important; }
+  .btn-nosotros::after, .nos-portada-foto img { animation: none !important; }
   .rev-n { opacity: 1; transform: none; transition: none; }
 }
 .estrellas { margin: 14px 0 18px; display: flex; gap: 8px; flex-wrap: wrap; }
@@ -504,48 +544,59 @@ dialog.hoja-mapa.completo { position: fixed; inset: 0; top: 0; bottom: auto; mar
   <div class="agarre" aria-hidden="true"></div>
   <div class="hoja-cab"><h2 id="nosT">Nosotros</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
   <div class="nos-scroll" id="nosScroll">
-    <header class="nos-hero">
-      <div class="fondo" id="nosFondo" aria-hidden="true"></div>
-      <canvas id="nosChispas" aria-hidden="true"></canvas>
-      <img class="sello" src="img/logo.png" alt="" width="760" height="352">
-      <p class="nos-kicker">— NUESTRA HISTORIA —</p>
-      <p class="nos-titulo" aria-label="Desde 1977"></p>
-      <p class="nos-anios"><b id="nosAnios">0</b> años al carbón</p>
-      <button class="nos-bajar" type="button" id="nosBajar" aria-label="Ver nuestra historia">CONÓCENOS<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+
+    <header class="nos-portada">
+      <p class="nos-etiqueta rev-n">Gil's Restaurant · Est. 1977</p>
+      <h3 class="nos-titulo rev-n">Nuestra <em>historia</em></h3>
+      <p class="nos-orn rev-n" aria-hidden="true"><span></span>◆<span></span></p>
+      <div class="nos-portada-foto rev-n"><div id="nosPortadaFoto"></div></div>
+      <p class="nos-anios rev-n"><b id="nosAnios">49</b> años sirviendo carne asada al carbón en Ciudad Lerdo</p>
     </header>
 
-    <div class="nos-cinta" aria-hidden="true"><div id="nosCinta"></div></div>
-
-    <section class="nos-sec" id="nosHistoria">
-      <h3 class="rev-n">El sabor del <em>viejo oeste</em></h3>
-      <p class="rev-n">Gil's Restaurant abrió sus puertas en 1977 en la Zona Centro de Ciudad Lerdo, Durango. Desde entonces, nuestra especialidad ha sido la misma: carne asada al carbón, preparada al momento y servida con frijoles charros, tortillas, salsas y cebollas asadas.</p>
+    <section class="nos-sec">
+      <p class="nos-capitular rev-n">Gil's Restaurant abrió sus puertas en 1977 en la Zona Centro de Ciudad Lerdo, Durango. Desde entonces, nuestra especialidad ha sido la misma: carne asada al carbón, preparada al momento y servida con frijoles charros, tortillas, salsas y cebollas asadas.</p>
       <p class="rev-n">Por nuestra mesa han pasado varias generaciones de familias laguneras. Seguimos cocinando con la misma receta y el mismo fuego.</p>
     </section>
 
-    <section class="nos-sec">
-      <div class="nos-stats rev-n">
-        <div><b data-cuenta="anios">0</b><span>años</span></div>
-        <div><b>100%</b><span>al carbón</span></div>
-        <div><b data-cuenta="4">0</b><span>cortes</span></div>
-      </div>
+    <section class="nos-sec nos-fundador">
+      <p class="nos-etiqueta rev-n">El fundador</p>
+      <figure class="rev-n">
+        <div id="nosFundadorFoto"></div>
+        <figcaption><b id="nosFundadorNombre"></b><span>Fundador · 1977</span></figcaption>
+      </figure>
+      <p class="nos-cita rev-n" id="nosFundadorTexto"></p>
+    </section>
+
+    <section class="nos-sec nos-sec-ancha">
+      <div class="nos-encabezado rev-n"><p class="nos-etiqueta">Álbum</p><h3>Los <em>comienzos</em></h3><p class="nos-ayuda">Desliza para ver más · toca una foto para verla en grande</p></div>
+      <div class="nos-galeria rev-n" id="nosGaleria"></div>
+      <div class="nos-puntos" id="nosPuntos" aria-hidden="true"></div>
     </section>
 
     <section class="nos-sec">
-      <h3 class="rev-n">Nuestro <em>camino</em></h3>
-      <div class="nos-linea" id="nosLinea">
-        <span class="progreso" aria-hidden="true"></span>
-        <div class="nos-paso rev-n"><b>1977</b><p>Abrimos en Calle Centenario 277, Zona Centro, Cd. Lerdo.</p></div>
-        <div class="nos-paso rev-n"><b>Al carbón</b><p>Tacos, cortes, parrilladas y kilos de carne asada: la receta de siempre, con el mismo fuego.</p></div>
-        <div class="nos-paso rev-n"><b>Hoy</b><p>Te lo llevamos a tu casa o lo pasas a recoger ya listo. Pide al 871 715 1541.</p></div>
-      </div>
+      <div class="nos-encabezado rev-n"><p class="nos-etiqueta">Desde entonces</p><h3>Nuestro <em>camino</em></h3></div>
+      <ol class="nos-linea">
+        <li class="rev-n"><b>1977</b><p>Abrimos en Calle Centenario 277, Zona Centro, Cd. Lerdo.</p></li>
+        <li class="rev-n"><b>Al carbón</b><p>Tacos, cortes, parrilladas y kilos de carne asada, con la receta de siempre.</p></li>
+        <li class="rev-n"><b>Hoy</b><p>Te lo llevamos a tu casa o lo pasas a recoger ya listo.</p></li>
+      </ol>
     </section>
 
-    <section class="nos-sec nos-acc rev-n">
-      <button class="uno" type="button" id="nosMenu">Ver el menú y pedir<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-      <button class="dos" type="button" id="nosMapa"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</button>
-      <a class="dos" href="tel:+528717151541"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar al 871 715 1541</a>
+    <section class="nos-sec nos-cierre rev-n">
+      <p class="nos-orn" aria-hidden="true"><span></span>◆<span></span></p>
+      <p class="nos-gracias">Gracias por ser parte de nuestra historia.</p>
+      <button class="nos-btn" type="button" id="nosMenu">Ver el menú y pedir</button>
+      <div class="nos-links"><button type="button" id="nosMapa"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</button><a href="tel:+528717151541"><svg aria-hidden="true"><use href="#i-tel"/></svg>871 715 1541</a></div>
+      <p class="nos-firma">Gil's Restaurant · Desde 1977</p>
     </section>
-    <p class="nos-firma">★ GIL'S RESTAURANT · DESDE 1977 ★</p>
+  </div>
+
+  <!-- Visor de fotos en grande -->
+  <div class="nos-visor" id="nosVisor" hidden role="dialog" aria-label="Foto en grande">
+    <button class="nos-v-cerrar" type="button" id="nosVisorCerrar" aria-label="Cerrar foto"><svg><use href="#i-x"/></svg></button>
+    <button class="nos-v-flecha ant" type="button" id="nosVisorAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+    <figure><div id="nosVisorFoto"></div><figcaption id="nosVisorPie"></figcaption></figure>
+    <button class="nos-v-flecha sig" type="button" id="nosVisorSig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
   </div>
 </dialog>
 
@@ -1190,65 +1241,92 @@ $("#btnVoz").addEventListener("click", () => {
 hojaMapa.addEventListener("close", () => { if (nav.activa) terminarNav(false); hojaMapa.classList.remove("completo"); });
 
 // ===== Nosotros =====
+// Para poner las fotos reales: guárdalas en img/nosotros/ con estos nombres (o cambia las rutas aquí).
+// Mientras una foto no exista, se muestra un marco elegante que dice "Foto pendiente".
+const NOSOTROS = {
+  portada: "img/nosotros/portada.jpg",
+  fundador: {
+    nombre: "Nombre del fundador",
+    foto: "img/nosotros/fundador.jpg",
+    texto: "Aquí va la historia del fundador: de dónde venía, cómo aprendió el oficio de la parrilla y qué lo llevó a abrir Gil's en 1977.",
+  },
+  comienzos: [
+    { foto: "img/nosotros/comienzo-1.jpg", pie: "Los primeros días" },
+    { foto: "img/nosotros/comienzo-2.jpg", pie: "El primer local" },
+    { foto: "img/nosotros/comienzo-3.jpg", pie: "Detrás de la parrilla" },
+    { foto: "img/nosotros/comienzo-4.jpg", pie: "Nuestros primeros clientes" },
+  ],
+};
 (() => {
   const hoja = $("#hojaNosotros"), scroll = $("#nosScroll"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const anios = new Date().getFullYear() - 1977;
-  // Título letra por letra y cinta con platillos
-  let n = 0;
-  $(".nos-titulo").innerHTML = ["Desde", "1977"].map((p) => [...p].map((ch) => `<span aria-hidden="true" style="--i:${n++}">${ch}</span>`).join("")).join("<br>");
-  const frase = ["Carne asada", "Al carbón", "Tacos", "Cortes", "Parrilladas", "Kilos para llevar", "Desde 1977"].map((t) => `<span>${t} <i>★</i></span>`).join("");
-  $("#nosCinta").innerHTML = frase + frase;
+  $("#nosAnios").textContent = anios;
 
-  // Números que cuentan hacia arriba
-  function contar(el, fin, ms = 1400) {
-    if (quieto) { el.textContent = fin; return; }
-    const t0 = performance.now();
-    const paso = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso);
-    setTimeout(() => { el.textContent = fin; }, ms + 400); // por si el navegador pausa la animación
-  }
+  // Marco de foto: si la imagen no existe todavía, queda el marco con "Foto pendiente"
+  const marco = (src, alt, clase = "") => `<span class="nos-foto ${clase}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('vacia')"></span>`;
 
-  // Aparecer al bajar + línea del tiempo que se va llenando
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("ve");
-    e.target.querySelectorAll("[data-cuenta]").forEach((b) => contar(b, b.dataset.cuenta === "anios" ? anios : +b.dataset.cuenta));
-    io.unobserve(e.target);
-  }), { root: scroll, threshold: .2 });
-  const linea = $("#nosLinea");
-  scroll.addEventListener("scroll", () => {
-    const r = linea.getBoundingClientRect(), h = scroll.clientHeight;
-    linea.style.setProperty("--p", Math.max(0, Math.min(1, (h * .75 - r.top) / r.height)).toFixed(3));
-    if (!quieto) $("#nosFondo").style.translate = `0 ${Math.min(scroll.scrollTop * .35, 300)}px`; // paralaje
+  // Portada: una foto antigua (img/nosotros/portada.jpg); mientras no esté, la foto de tacos de siempre
+  $("#nosPortadaFoto").innerHTML = `<img src="${esc(NOSOTROS.portada)}" alt="" onerror="this.onerror=null;this.src='img/fondo-portada.jpg'">`;
+
+  // Fundador
+  const f = NOSOTROS.fundador;
+  $("#nosFundadorFoto").innerHTML = marco(f.foto, `Foto de ${f.nombre}`, "retrato");
+  $("#nosFundadorNombre").textContent = f.nombre;
+  $("#nosFundadorTexto").textContent = f.texto;
+
+  // Si ya está la foto del fundador, aparece chiquita en el botón "Nosotros"
+  const mini = new Image();
+  mini.onload = () => { const ico = $("#btnNosotros .ico"); ico.style.backgroundImage = `url("${f.foto}")`; ico.classList.add("con-foto"); };
+  mini.src = f.foto;
+
+  // Galería de los comienzos (se desliza de lado; al tocar una foto se abre en grande)
+  const fotos = NOSOTROS.comienzos;
+  $("#nosGaleria").innerHTML = fotos.map((x, i) => `<button class="nos-tarjeta" type="button" data-i="${i}" aria-label="Ver foto: ${esc(x.pie)}">${marco(x.foto, x.pie)}<span class="pie">${esc(x.pie)}</span></button>`).join("");
+  $("#nosPuntos").innerHTML = fotos.map((_, i) => `<i class="${i ? "" : "act"}"></i>`).join("");
+  const gal = $("#nosGaleria");
+  gal.addEventListener("scroll", () => {
+    const i = Math.round(gal.scrollLeft / (gal.firstElementChild.offsetWidth + 14));
+    document.querySelectorAll("#nosPuntos i").forEach((p, k) => p.classList.toggle("act", k === i));
   }, { passive: true });
 
-  // Chispas de carbón subiendo en la portada
-  const cv = $("#nosChispas"), cx = cv.getContext("2d");
-  let chispas = [], vivo = false;
-  function animar() {
-    if (!vivo) return;
-    const w = cv.width = cv.offsetWidth * devicePixelRatio, h = cv.height = cv.offsetHeight * devicePixelRatio;
-    if (chispas.length < 70) chispas.push({ x: Math.random() * w, y: h + 10, r: (Math.random() * 2.2 + .8) * devicePixelRatio, v: (Math.random() * 1.2 + .5) * devicePixelRatio, o: Math.random() * 6.28, a: 1 });
-    cx.clearRect(0, 0, w, h);
-    chispas = chispas.filter((c) => {
-      c.y -= c.v; c.o += .03; c.x += Math.sin(c.o) * .6 * devicePixelRatio; c.a -= .0035;
-      cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.28);
-      cx.fillStyle = `rgba(255,${150 + Math.floor(c.a * 80)},60,${Math.max(0, c.a)})`; cx.shadowColor = "#ff8a2a"; cx.shadowBlur = 12;
-      cx.fill();
-      return c.a > 0 && c.y > -10;
-    });
-    requestAnimationFrame(animar);
+  // Visor de fotos en grande
+  const visor = $("#nosVisor");
+  let actual = 0;
+  function verFoto(i) {
+    actual = (i + fotos.length) % fotos.length;
+    const x = fotos[actual];
+    $("#nosVisorFoto").innerHTML = marco(x.foto, x.pie, "grande");
+    $("#nosVisorPie").textContent = `${x.pie} · ${actual + 1} de ${fotos.length}`;
+    visor.hidden = false;
+    requestAnimationFrame(() => visor.classList.add("ve"));
   }
+  const cerrarVisor = () => { visor.classList.remove("ve"); setTimeout(() => { visor.hidden = true; }, quieto ? 0 : 350); };
+  gal.addEventListener("click", (e) => { const b = e.target.closest(".nos-tarjeta"); if (b) verFoto(+b.dataset.i); });
+  $("#nosVisorCerrar").addEventListener("click", cerrarVisor);
+  $("#nosVisorAnt").addEventListener("click", () => verFoto(actual - 1));
+  $("#nosVisorSig").addEventListener("click", () => verFoto(actual + 1));
+  visor.addEventListener("click", (e) => { if (e.target === visor) cerrarVisor(); });
+  let x0 = null;
+  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) verFoto(actual + (dx < 0 ? 1 : -1)); });
+  hoja.addEventListener("keydown", (e) => {
+    if (visor.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); cerrarVisor(); }
+    if (e.key === "ArrowRight") verFoto(actual + 1);
+    if (e.key === "ArrowLeft") verFoto(actual - 1);
+  });
+
+  // Aparecer suave al bajar, y la portada se mueve un poco más lento que el texto
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ve"); io.unobserve(e.target); } }), { root: scroll, threshold: .15 });
+  scroll.addEventListener("scroll", () => {
+    if (!quieto) $("#nosPortadaFoto").style.translate = `0 ${Math.min(scroll.scrollTop * .18, 120)}px`;
+  }, { passive: true });
 
   $("#btnNosotros").addEventListener("click", () => {
-    scroll.scrollTop = 0; linea.style.setProperty("--p", 0);
+    scroll.scrollTop = 0; visor.hidden = true; visor.classList.remove("ve");
     hoja.showModal();
-    contar($("#nosAnios"), anios, 1800);
-    hoja.querySelectorAll(".rev-n").forEach((el) => io.observe(el));
-    if (!quieto) { vivo = true; chispas = []; requestAnimationFrame(animar); }
+    hoja.querySelectorAll(".rev-n:not(.ve)").forEach((el) => io.observe(el));
   });
-  hoja.addEventListener("close", () => { vivo = false; });
-  $("#nosBajar").addEventListener("click", () => $("#nosHistoria").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }));
   $("#nosMenu").addEventListener("click", () => { hoja.close(); $("#menu").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }); });
   $("#nosMapa").addEventListener("click", () => { hoja.close(); $("#btnMapa").click(); });
 })();

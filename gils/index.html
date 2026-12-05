@@ -83,6 +83,17 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 16px calc(7rem + env(safe-ar
 .hero .est { font-family: Oswald, sans-serif; letter-spacing: .3em; font-size: .8rem; opacity: .85; }
 .hero h1 { font-family: Rye, Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 13vw, 3.8rem); letter-spacing: .02em; margin: 4px 0 2px; text-shadow: 0 3px 0 #3d0709; }
 .hero .lema { font-family: Oswald, sans-serif; font-size: 1.15rem; letter-spacing: .04em; opacity: .95; }
+.btn-nosotros { position: absolute; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #ffffffa0; background: #2a170ecc; color: #fff; border-radius: 999px; padding: 6px 16px; font-family: Oswald, sans-serif; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); box-shadow: 0 8px 20px -10px #000; transition: transform .15s; }
+.btn-nosotros:active { transform: scale(.96); }
+.btn-nosotros svg { width: 18px; height: 18px; }
+.nos-portada { margin: 4px 0 14px; border-radius: 20px; min-height: 9rem; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff;
+  background: linear-gradient(180deg, #3a241730, #3d0709e6), url(img/fondo-portada.jpg) center 40% / cover, var(--rojo); }
+.nos-portada b { font-family: Rye, Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.nos-portada span { font-family: Oswald, sans-serif; letter-spacing: .25em; font-size: .8rem; opacity: .9; }
+.nos-texto p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 12px; }
+.nos-datos { list-style: none; padding: 0; margin: 16px 0 4px; display: grid; gap: 10px; }
+.nos-datos li { display: flex; gap: 12px; align-items: baseline; background: var(--papel); border-radius: 16px; padding: 12px 14px; border-left: 4px solid var(--rojo); }
+.nos-datos b { font-family: Rye, Georgia, serif; font-weight: 400; color: var(--rojo); font-size: 1.25rem; min-width: 4.2rem; }
 .estrellas { margin: 14px 0 18px; display: flex; gap: 8px; flex-wrap: wrap; }
 .estrellas span svg { width: 16px; height: 16px; }
 .estrellas span { display: inline-flex; align-items: center; gap: 6px; background: #ffffff1f; border: 1px solid #ffffff33; border-radius: 999px; padding: 5px 12px; font-size: .82rem; font-weight: 700; }
@@ -336,6 +347,7 @@ dialog.hoja-mapa.completo { position: fixed; inset: 0; top: 0; bottom: auto; mar
 
 <main>
   <section class="hero" aria-labelledby="titulo">
+    <button class="btn-nosotros" type="button" id="btnNosotros" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Nosotros</button>
 
     <p class="est">— EST. 1977 —</p>
     <h1 id="titulo">Gil's</h1>
@@ -402,6 +414,25 @@ dialog.hoja-mapa.completo { position: fixed; inset: 0; top: 0; bottom: auto; mar
     <button class="boton primario" type="button" id="pedSiguiente">Continuar<span class="der" id="pedSigTotal">$0</span></button>
     <button class="boton wa" type="submit" form="datos" id="pedEnviar" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
     <p class="ayuda" id="pedAyuda" hidden style="text-align:center">Se abre WhatsApp con tu pedido ya escrito. Solo toca <b>Enviar</b>.</p>
+  </div>
+</dialog>
+
+<!-- Hoja: nosotros (nuestra historia) -->
+<dialog class="hoja" id="hojaNosotros" aria-labelledby="nosT" closedby="any">
+  <div class="agarre" aria-hidden="true"></div>
+  <div class="hoja-cab"><h2 id="nosT">Nosotros</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
+  <div class="hoja-cuerpo">
+    <div class="nos-portada"><span>— EST. 1977 —</span><b>Nuestra historia</b></div>
+    <div class="nos-texto">
+      <p>Gil's Restaurant abrió sus puertas en 1977 en la Zona Centro de Ciudad Lerdo, Durango. Desde entonces, nuestra especialidad ha sido la misma: carne asada al carbón, preparada al momento y servida con frijoles charros, tortillas, salsas y cebollas asadas.</p>
+      <p>Por nuestra mesa han pasado varias generaciones de familias laguneras. Seguimos cocinando con la misma receta y el mismo fuego, con el sabor del viejo oeste que nos distingue.</p>
+      <p>Hoy también te llevamos tu pedido a casa, o lo puedes pasar a recoger ya listo.</p>
+    </div>
+    <ul class="nos-datos">
+      <li><b>1977</b><span>Abrimos en Calle Centenario 277, Zona Centro, Cd. Lerdo</span></li>
+      <li><b>Al carbón</b><span>Tacos, cortes, parrilladas y kilos de carne asada</span></li>
+      <li><b>Hoy</b><span>Servicio a domicilio y para recoger: 871 715 1541</span></li>
+    </ul>
   </div>
 </dialog>
 
@@ -1044,6 +1075,9 @@ $("#btnVoz").addEventListener("click", () => {
   if (!nav.voz && "speechSynthesis" in window) speechSynthesis.cancel();
 });
 hojaMapa.addEventListener("close", () => { if (nav.activa) terminarNav(false); hojaMapa.classList.remove("completo"); });
+
+// ===== Nosotros =====
+$("#btnNosotros").addEventListener("click", () => $("#hojaNosotros").showModal());
 
 // Cerrar hojas: botón X, tocar afuera (también en navegadores sin closedby) y deslizar hacia abajo
 document.querySelectorAll("dialog.hoja").forEach((dlg) => {

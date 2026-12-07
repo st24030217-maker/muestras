@@ -85,6 +85,7 @@ body.tv { cursor: none; }
 #pie .hora { margin-left: auto; font-size: 2vw; font-weight: 300; letter-spacing: .05em; }
 #barra { position: fixed; left: 0; bottom: 0; height: .3vw; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--oro), #fff3c4); z-index: 7; }
 .sin-pie #pie, .sin-pie #barra { display: none; }
+#pie, #barra { display: none !important; } /* pedido: sin barra de abajo */
 
 /* ---------- Pantalla para elegir tele (solo al configurar) ---------- */
 #elegir { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--nogal) url(img/madera.jpg) center / cover; cursor: auto; }

@@ -1,0 +1,57 @@
+{
+  "segundos": 10,
+  "pantallas": {
+    "tele-1": "Tele 1",
+    "tele-2": "Tele 2",
+    "tele-3": "Tele 3",
+    "tele-4": "Tele 4",
+    "tele-5": "Tele 5"
+  },
+  "promos": [
+    {
+      "tipo": "promo",
+      "etiqueta": "Para llevar",
+      "titulo": "Kilo de arrachera",
+      "sub": "Pídelo y pásalo a recoger",
+      "precio": 615,
+      "incluye": ["½ L de frijoles charros", "20 tortillas", "Salsas", "Cebollas asadas", "Refresco de 2 L"],
+      "foto": "img/arrachera.jpg",
+      "pantallas": ["todas"]
+    },
+    {
+      "tipo": "promo",
+      "etiqueta": "Para compartir",
+      "titulo": "Parrillada de arrachera",
+      "sub": "300 g con pimiento morrón, cebolla y tocino · para 2 personas",
+      "precio": 395,
+      "foto": "img/parrillada.jpg",
+      "pantallas": ["todas"]
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Bien frías",
+      "titulo": "Corona o Victoria",
+      "sub": "Acompaña tu carne asada",
+      "precio": 38,
+      "icono": "../img/i-cerveza.png",
+      "pantallas": ["todas"],
+      "horario": { "desde": "12:00", "hasta": "23:59" }
+    },
+    {
+      "tipo": "promo",
+      "etiqueta": "Al carbón desde 1977",
+      "titulo": "Tacos de arrachera",
+      "sub": "Orden de 4 · tortilla de maíz o harina",
+      "precio": 199,
+      "foto": "img/tacos-asada.jpg",
+      "pantallas": ["todas"]
+    },
+    {
+      "tipo": "domicilio",
+      "etiqueta": "Servicio a domicilio",
+      "titulo": "Te lo llevamos a tu casa",
+      "sub": "Escanea el código y arma tu pedido por WhatsApp",
+      "pantallas": ["todas"]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gil's · Pantalla de promociones</title>
+<link rel="icon" href="../img/icono-32.png">
+<style>
+@font-face { font-family: Rye; src: url(../fonts/Rye-Regular.ttf); font-display: block; }
+@font-face { font-family: Oswald; src: url(../fonts/Oswald.ttf); font-weight: 200 700; font-display: block; }
+:root { --rojo: #730f11; --rojo-2: #9b1b1e; --crema: #f4efe0; --nogal: #24140c; --oro: #e9b44c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; color: var(--crema); font-family: Oswald, sans-serif; }
+body.tv { cursor: none; }
+
+/* Todo se mide en vw para que se vea igual en cualquier tele (pensado para 16:9) */
+#escena { position: fixed; inset: 0; overflow: hidden; background: var(--nogal) url(img/madera.jpg) center / cover; }
+#escena::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 70% 40%, transparent 40%, #000000a0 100%); z-index: 3; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.slide.ve { opacity: 1; }
+.slide.sale { opacity: 0; }
+
+/* Entradas animadas */
+.anim { opacity: 0; transform: translateY(3vw); }
+.slide.ve .anim { animation: sube 1s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(.35s + var(--d, 0) * .16s); }
+@keyframes sube { to { opacity: 1; transform: none; } }
+
+/* ---------- Promo con foto ---------- */
+.promo { display: grid; grid-template-columns: 54% 46%; }
+.promo .foto { position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); box-shadow: 1vw 0 3vw #000; }
+.promo .foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }
+.slide.ve .foto img { animation: kenburns var(--dur, 10s) linear forwards; }
+@keyframes kenburns { from { transform: scale(1.18) translate(-2%, 1%); } to { transform: scale(1.03) translate(1%, -1%); } }
+.promo .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, #00000066); }
+.promo .info { display: flex; flex-direction: column; justify-content: center; padding: 0 5vw 7vw 1vw; position: relative; z-index: 4; }
+
+.etq { font-size: 1.5vw; letter-spacing: .45em; color: var(--oro); text-transform: uppercase; display: flex; align-items: center; gap: 1vw; }
+.etq::before { content: ""; width: 3vw; height: .15vw; background: var(--oro); }
+.tit { font-family: Rye, serif; font-weight: 400; font-size: 5vw; line-height: 1.04; margin: 1.1vw 0 .9vw; text-shadow: 0 .35vw 0 #000a, 0 1vw 2vw #0008; }
+.sub { font-size: 1.9vw; font-weight: 300; line-height: 1.3; color: #efe5cf; }
+.precio { align-self: flex-start; display: inline-flex; align-items: flex-start; margin-top: 2.2vw; background: linear-gradient(180deg, var(--rojo-2), var(--rojo)); border: .25vw solid var(--oro); border-radius: 1.2vw; padding: .5vw 2.2vw .9vw 1.6vw; transform: rotate(-3deg); box-shadow: 0 1.6vw 3vw -1vw #000, inset 0 .2vw 0 #ffffff30; opacity: 0; }
+.precio small { font-size: 3.2vw; margin: 1.3vw .3vw 0 0; color: var(--oro); }
+.precio b { font-family: Rye, serif; font-weight: 400; font-size: 8.4vw; line-height: 1; }
+.slide.ve .precio { animation: sello .8s cubic-bezier(.3, 1.6, .5, 1) forwards; animation-delay: 1.15s; }
+@keyframes sello { from { opacity: 0; transform: rotate(-14deg) scale(2.2); } to { opacity: 1; transform: rotate(-3deg) scale(1); } }
+.chips { display: flex; flex-wrap: wrap; gap: .8vw; margin-top: 2.4vw; max-width: 40vw; }
+.chips span { font-size: 1.3vw; border: .12vw solid #f4efe08a; border-radius: 99vw; padding: .35vw 1.2vw; background: #0000004d; opacity: 0; transform: scale(.8); }
+.slide.ve .chips span { animation: chip .5s ease forwards; animation-delay: calc(1.8s + var(--d) * .12s); }
+@keyframes chip { to { opacity: 1; transform: none; } }
+
+/* ---------- Promo sin foto (texto e ícono) ---------- */
+.texto { display: grid; place-items: center; text-align: center; padding: 3vw 8vw 9vw; }
+.texto .caja { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 4; }
+.texto .etq::after { content: ""; width: 3vw; height: .15vw; background: var(--oro); }
+.texto .tit { font-size: 6.4vw; }
+.texto .precio { align-self: center; }
+.texto .icono { width: 11vw; margin-bottom: 1vw; filter: drop-shadow(0 1vw 1.5vw #000a); opacity: 0; }
+.slide.ve .icono { animation: flota 3s ease-in-out .2s infinite, aparece .8s ease .2s forwards; }
+@keyframes aparece { to { opacity: 1; } }
+@keyframes flota { 50% { transform: translateY(-1vw) rotate(-3deg); } }
+.rayos { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg, #e9b44c14 0 6deg, transparent 6deg 18deg); animation: gira 60s linear infinite; z-index: 1; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* ---------- Servicio a domicilio (con QR) ---------- */
+.domicilio { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5vw; padding: 0 8vw 7vw; background: linear-gradient(120deg, #4d0a0cf0, #730f11d9 55%, #24140cd0); }
+.domicilio .caja { position: relative; z-index: 4; }
+.domicilio .tel { font-family: Rye, serif; font-size: 7.5vw; color: var(--oro); line-height: 1; margin-top: 2vw; text-shadow: 0 .4vw 0 #000a; }
+.domicilio .qr { position: relative; z-index: 4; background: var(--crema); padding: 1.4vw; border-radius: 1.6vw; box-shadow: 0 2vw 4vw -1vw #000; text-align: center; color: var(--rojo); }
+.domicilio .qr canvas { display: block; width: 20vw; height: 20vw; image-rendering: pixelated; }
+.domicilio .qr span { display: block; margin-top: .8vw; font-size: 1.4vw; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+.moto { position: absolute; left: -12vw; bottom: 9vw; width: 9vw; z-index: 4; filter: brightness(0) invert(1) drop-shadow(0 .5vw .5vw #0008); opacity: .9; }
+.slide.ve .moto { animation: maneja var(--dur, 10s) linear forwards; }
+@keyframes maneja { to { transform: translateX(125vw); } }
+
+/* ---------- Video o imagen completa ---------- */
+.media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media.contener video, .media.contener img { object-fit: contain; background: #000; }
+
+/* ---------- Pie fijo con logo, teléfono y barra de tiempo ---------- */
+#pie { position: fixed; left: 0; right: 0; bottom: 0; height: 6.4vw; z-index: 6; display: flex; align-items: center; gap: 2vw; padding: 0 3vw; background: linear-gradient(0deg, #000000d9, #00000000); }
+#pie .logo { height: 4.6vw; background: var(--crema); border-radius: 1vw; padding: .35vw .9vw; box-shadow: 0 .5vw 1vw #0008; }
+#pie .tel { font-family: Rye, serif; font-size: 2.3vw; color: var(--oro); }
+#pie .txt { font-size: 1.2vw; letter-spacing: .25em; text-transform: uppercase; color: #e8dcc3; }
+#pie .hora { margin-left: auto; font-size: 2vw; font-weight: 300; letter-spacing: .05em; }
+#barra { position: fixed; left: 0; bottom: 0; height: .3vw; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--oro), #fff3c4); z-index: 7; }
+.sin-pie #pie, .sin-pie #barra { display: none; }
+
+/* ---------- Pantalla para elegir tele (solo al configurar) ---------- */
+#elegir { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--nogal) url(img/madera.jpg) center / cover; cursor: auto; }
+#elegir[hidden] { display: none; }
+#elegir .caja { background: #000000b3; padding: 3vw 4vw; border-radius: 2vw; text-align: center; max-width: 90vw; }
+#elegir h1 { font-family: Rye, serif; font-weight: 400; font-size: 3.4vw; margin-bottom: .6vw; }
+#elegir p { font-size: 1.4vw; color: #e8dcc3; margin-bottom: 2vw; }
+#elegir nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2vw; }
+#elegir a { color: var(--crema); text-decoration: none; font-size: 1.8vw; letter-spacing: .1em; border: .15vw solid var(--oro); border-radius: 1vw; padding: 1vw 2vw; background: #730f11b0; }
+#elegir a:focus, #elegir a:hover { outline: .3vw solid #fff; background: var(--rojo-2); }
+#elegir code { display: block; margin-top: 2vw; font-size: 1.1vw; color: #cbbd9f; }
+</style>
+</head>
+<body>
+<div id="escena"></div>
+<footer id="pie">
+  <img class="logo" src="../img/logo.png" alt="Gil's Restaurant">
+  <span class="txt">Servicio a domicilio</span>
+  <span class="tel">871 715 1541</span>
+  <span class="hora" id="hora"></span>
+</footer>
+<div id="barra"></div>
+
+<section id="elegir" hidden>
+  <div class="caja">
+    <h1>Pantallas de Gil's</h1>
+    <p>Elige qué tele es esta. Su dirección queda guardada para la próxima vez.</p>
+    <nav id="lista"></nav>
+    <code id="ayuda"></code>
+  </div>
+</section>
+
+<script src="qrcode.js"></script>
+<script>
+// ===================================================================
+//  Pantalla de promociones de Gil's
+//  - Cada tele abre esta página con su nombre: tv/?pantalla=tele-1
+//  - Las promociones se cambian en promos.json (las teles lo revisan cada 3 minutos)
+//  - Tipos de promoción: "promo" (con foto), "texto" (con ícono), "domicilio" (con QR),
+//    "video" (archivo .mp4) e "imagen" (cartel ya diseñado)
+// ===================================================================
+const MENU_URL = "https://st24030217-maker.github.io/muestras/gils/";
+const params = new URLSearchParams(location.search);
+const PANTALLA = params.get("pantalla");
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const escena = $("#escena");
+let datos = null, indice = -1, reloj = null;
+
+// ----- Cargar la lista de promociones (con respaldo si no hay internet) -----
+async function cargar() {
+  try {
+    const r = await fetch("promos.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    datos = await r.json();
+    localStorage.setItem("gils-tv-promos", JSON.stringify(datos));
+  } catch {
+    datos = datos || JSON.parse(localStorage.getItem("gils-tv-promos") || "null");
+  }
+}
+
+const minutos = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+function vigente(p) {
+  if (p.activa === false) return false;
+  const lugares = p.pantallas || ["todas"];
+  if (!lugares.includes("todas") && !lugares.includes(PANTALLA)) return false;
+  const ahora = new Date();
+  if (p.dias && !p.dias.includes(ahora.getDay())) return false; // 0 = domingo ... 6 = sábado
+  if (p.horario) {
+    const m = ahora.getHours() * 60 + ahora.getMinutes(), a = minutos(p.horario.desde), b = minutos(p.horario.hasta);
+    if (a <= b ? (m < a || m >= b) : (m < a && m >= b)) return false;
+  }
+  return true;
+}
+
+// ----- Armar cada promoción -----
+const precioHTML = (p) => p.precio != null ? `<div class="precio"><small>$</small><b>${esc(p.precio)}</b></div>` : "";
+function armar(p) {
+  const el = document.createElement("div");
+  el.className = "slide";
+  if (p.tipo === "video") {
+    el.classList.add("media");
+    if (p.ajuste === "contener") el.classList.add("contener");
+    el.innerHTML = `<video src="${esc(p.src)}" muted playsinline preload="auto"></video>`;
+  } else if (p.tipo === "imagen") {
+    el.classList.add("media");
+    if (p.ajuste === "contener") el.classList.add("contener");
+    el.innerHTML = `<img src="${esc(p.src)}" alt="">`;
+  } else if (p.tipo === "texto") {
+    el.classList.add("texto");
+    el.innerHTML = `<div class="rayos"></div><div class="caja">
+      ${p.icono ? `<img class="icono" src="${esc(p.icono)}" alt="">` : ""}
+      <p class="etq anim" style="--d:0">${esc(p.etiqueta)}</p>
+      <h2 class="tit anim" style="--d:1">${esc(p.titulo)}</h2>
+      ${p.sub ? `<p class="sub anim" style="--d:2">${esc(p.sub)}</p>` : ""}
+      ${precioHTML(p)}</div>`;
+  } else if (p.tipo === "domicilio") {
+    el.classList.add("domicilio");
+    el.innerHTML = `<div class="caja">
+      <p class="etq anim" style="--d:0">${esc(p.etiqueta || "Servicio a domicilio")}</p>
+      <h2 class="tit anim" style="--d:1">${esc(p.titulo)}</h2>
+      ${p.sub ? `<p class="sub anim" style="--d:2">${esc(p.sub)}</p>` : ""}
+      <p class="tel anim" style="--d:3">871 715 1541</p></div>
+      <div class="qr anim" style="--d:4"><canvas></canvas><span>Menú y pedidos</span></div>
+      <img class="moto" src="../img/i-moto.png" alt="">`;
+    dibujarQR(el.querySelector("canvas"), p.url || MENU_URL);
+  } else {
+    el.classList.add("promo");
+    el.innerHTML = `<div class="foto"><img src="${esc(p.foto)}" alt=""></div>
+      <div class="info">
+        <p class="etq anim" style="--d:0">${esc(p.etiqueta)}</p>
+        <h2 class="tit anim" style="--d:1">${esc(p.titulo)}</h2>
+        ${p.sub ? `<p class="sub anim" style="--d:2">${esc(p.sub)}</p>` : ""}
+        ${precioHTML(p)}
+        ${p.incluye ? `<div class="chips">${p.incluye.map((x, i) => `<span style="--d:${i}">${esc(x)}</span>`).join("")}</div>` : ""}
+      </div>`;
+  }
+  return el;
+}
+
+function dibujarQR(cv, texto) {
+  try {
+    const qr = qrcode(0, "M"); qr.addData(texto); qr.make();
+    const n = qr.getModuleCount(), borde = 2, t = n + borde * 2;
+    cv.width = cv.height = t * 10;
+    const cx = cv.getContext("2d");
+    cx.fillStyle = "#f4efe0"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.fillStyle = "#2a170e";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) cx.fillRect((x + borde) * 10, (y + borde) * 10, 10, 10);
+  } catch { cv.remove(); }
+}
+
+// ----- Pasar de una promoción a la siguiente -----
+function barra(ms) {
+  const b = $("#barra");
+  b.style.transition = "none"; b.style.transform = "scaleX(0)";
+  void b.offsetWidth;
+  b.style.transition = `transform ${ms}ms linear`; b.style.transform = "scaleX(1)";
+}
+function siguiente() {
+  clearTimeout(reloj);
+  const lista = (datos?.promos || []).filter(vigente);
+  if (!lista.length) { reloj = setTimeout(siguiente, 30000); return; }
+  indice = (indice + 1) % lista.length;
+  const p = lista[indice];
+  const seg = (p.segundos || datos.segundos || 10) * 1000;
+  const el = armar(p);
+  el.style.setProperty("--dur", seg + 1200 + "ms");
+  document.body.classList.toggle("sin-pie", p.tipo === "video" && p.pie === false);
+  const viejos = [...escena.querySelectorAll(".slide")];
+  escena.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("ve")));
+  viejos.forEach((v) => { v.classList.add("sale"); setTimeout(() => v.remove(), 1300); });
+
+  const video = el.querySelector("video");
+  if (video) {
+    let listo = false;
+    const fin = () => { if (!listo) { listo = true; siguiente(); } };
+    video.addEventListener("ended", fin);
+    video.addEventListener("error", fin);
+    video.addEventListener("loadedmetadata", () => barra(video.duration * 1000));
+    video.play().catch(fin);
+    reloj = setTimeout(fin, (p.maxSegundos || 600) * 1000); // por si el video se traba
+  } else {
+    barra(seg);
+    if (!VER) reloj = setTimeout(siguiente, seg);
+  }
+}
+// Vista previa: tv/?pantalla=todas&ver=3 muestra fija la promoción 3 (para revisar antes de publicar)
+const VER = +params.get("ver") || 0;
+if (VER) indice = VER - 2;
+
+// ----- Reloj en el pie -----
+function hora() { $("#hora").textContent = new Date().toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" }); }
+
+// ----- Arranque -----
+async function iniciar() {
+  await cargar();
+  if (!PANTALLA) {
+    // Sin nombre de tele: pantalla para elegir (o reusar la que ya se eligió en esta tele)
+    const guardada = localStorage.getItem("gils-tv-pantalla");
+    if (guardada) { location.replace("?pantalla=" + encodeURIComponent(guardada)); return; }
+    const nombres = { todas: "Todas las promociones", ...(datos?.pantallas || {}) };
+    $("#lista").innerHTML = Object.entries(nombres).map(([k, v]) => `<a href="?pantalla=${encodeURIComponent(k)}">${esc(v)}</a>`).join("");
+    $("#ayuda").textContent = location.origin + location.pathname + "?pantalla=tele-1";
+    $("#elegir").hidden = false;
+    $("#lista a")?.focus();
+    return;
+  }
+  localStorage.setItem("gils-tv-pantalla", PANTALLA);
+  document.body.classList.add("tv");
+  hora(); setInterval(hora, 15000);
+  siguiente();
+  setInterval(cargar, 3 * 60 * 1000);                                                  // revisa cambios cada 3 min
+  setInterval(() => { if (navigator.onLine) location.reload(); }, 6 * 60 * 60 * 1000); // se refresca cada 6 h
+  // Que la tele no se apague ni ponga protector de pantalla
+  const despierta = async () => { try { await navigator.wakeLock?.request("screen"); } catch {} };
+  despierta(); document.addEventListener("visibilitychange", () => { if (!document.hidden) despierta(); });
+}
+// Pantalla completa al presionar OK / Enter o al tocar (las apps de kiosco ya la ponen solas)
+const completa = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); };
+addEventListener("keydown", (e) => { if (e.key === "Enter" && PANTALLA) completa(); if (e.key === "Escape" && PANTALLA && e.shiftKey) { localStorage.removeItem("gils-tv-pantalla"); location.href = location.pathname; } });
+addEventListener("click", () => { if (PANTALLA) completa(); });
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+iniciar();
+</script>
+</body>
+</html>

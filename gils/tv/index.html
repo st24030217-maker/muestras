@@ -87,6 +87,15 @@ body.tv { cursor: none; }
 .sin-pie #pie, .sin-pie #barra { display: none; }
 #pie, #barra { display: none !important; } /* pedido: sin barra de abajo */
 
+/* ---------- Logo como sello ---------- */
+#sello { position: fixed; right: 2vw; bottom: 1.8vw; width: 12vw; height: 12vw; z-index: 6; transform: rotate(-12deg); filter: drop-shadow(0 .8vw 1.2vw #000c); }
+#sello .disco { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffaf0, var(--crema) 55%, #e2d6bb); box-shadow: inset 0 0 0 .35vw var(--rojo), inset 0 0 0 .55vw var(--crema), inset 0 0 0 .7vw var(--oro), inset 0 0 1.2vw .6vw #b89a6a55; }
+#sello svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: gira 40s linear infinite; }
+#sello text { font-family: Oswald, sans-serif; font-weight: 600; font-size: 9.5px; fill: var(--rojo); }
+#sello .anillo { fill: none; stroke: var(--rojo); stroke-width: .8; stroke-dasharray: 1.5 2.5; }
+#sello img { position: absolute; left: 50%; top: 50%; width: 62%; transform: translate(-50%, -50%); }
+.sin-pie #sello { display: none; }
+
 /* ---------- Pantalla para elegir tele (solo al configurar) ---------- */
 #elegir { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--nogal) url(img/madera.jpg) center / cover; cursor: auto; }
 #elegir[hidden] { display: none; }
@@ -108,6 +117,15 @@ body.tv { cursor: none; }
   <span class="hora" id="hora"></span>
 </footer>
 <div id="barra"></div>
+<div id="sello" aria-label="Gil's Restaurant">
+  <div class="disco"></div>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="circulo" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+    <circle class="anillo" cx="50" cy="50" r="30.5"/>
+    <text textLength="228" lengthAdjust="spacing"><textPath href="#circulo" textLength="228" lengthAdjust="spacing">AL CARBÓN DESDE 1977 ★ 871 715 1541 ★</textPath></text>
+  </svg>
+  <img src="../img/logo.png" alt="">
+</div>
 
 <section id="elegir" hidden>
   <div class="caja">

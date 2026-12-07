@@ -33,6 +33,25 @@ body.tv { cursor: none; }
 #marco i:nth-child(4) { right: -.5vw; bottom: -.5vw; border-left: 0; border-top: 0; }
 .sin-pie #marco, .sin-pie #grano { display: none; }
 
+/* ---------- Letras grandes: se ven de lejos ---------- */
+html body .etq { font-size: 2.1vw; font-weight: 600; letter-spacing: .32em; color: #f2c25e; text-shadow: 0 .15vw .3vw #000c; }
+html body .tit { font-size: 5.8vw; }
+html body .texto .tit { font-size: 7vw; }
+html body .sub { font-size: 2.6vw; font-weight: 400; color: #fff6e3; text-shadow: 0 .15vw .4vw #000d; }
+html body .precio b { font-size: 9.4vw; }
+html body .precio small { font-size: 3.6vw; }
+html body .chips { gap: .9vw; max-width: 31vw; margin-top: 2vw; }
+html body .promo .precio { margin-top: 1.4vw; }
+html body .promo .precio b { font-size: 8.4vw; }
+html body .promo .info { padding: 0 4vw 0 1vw; }
+html body .texto { padding-bottom: 3vw; }
+html body .domicilio { padding-bottom: 0; }
+html body .promo .tit { margin: .8vw 0 .6vw; }
+html body .chips span { font-size: 2vw; font-weight: 500; color: #fff6e3; border-width: .15vw; padding: .4vw 1.4vw; background: #000000a6; }
+html body .domicilio .tel { font-size: 8.4vw; }
+html body .domicilio .qr span { font-size: 1.9vw; font-weight: 700; }
+html body #sello text { font-weight: 700; }
+
 /* Entradas animadas */
 .anim { opacity: 0; transform: translateY(3vw); }
 .slide.ve .anim { animation: sube 1s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(.35s + var(--d, 0) * .16s); }
